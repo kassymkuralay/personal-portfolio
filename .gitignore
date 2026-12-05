@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+website.zip
+.DS_Store
+.aistudio/
+.env
+.env.local

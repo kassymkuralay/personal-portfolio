@@ -1,0 +1,30 @@
+sequenceDiagram
+    actor Visitor
+    participant Header as Header & Nav Drawer
+    participant Router as RouterContext (Hash #/)
+    participant Lang as LanguageContext (kk/ru/en)
+    participant Theme as ThemeContext (light/dark)
+    participant Page as Active Page View
+    participant Modal as ProjectModal & Lightbox
+    participant Storage as Browser localStorage
+
+    Visitor->>Header: Open portfolio (#/)
+    Header->>Lang: Read saved language (default en)
+    Lang->>Storage: getItem("portfolio_lang")
+    Header->>Theme: Read saved theme / prefers-color-scheme
+    Theme->>Storage: getItem("portfolio_theme")
+
+    Visitor->>Header: Switch language (ҚАЗ / РУС / ENG)
+    Header->>Lang: setLanguage(code)
+    Lang->>Storage: setItem("portfolio_lang", code)
+    Lang-->>Page: Re-render localized strings (preserves route & accordion IDs)
+
+    Visitor->>Page: Click "Education & Future Goals" on Home
+    Page->>Router: navigate("about", "future-plans")
+    Router-->>Page: Render AboutPage & scroll smoothly to #future-plans
+
+    Visitor->>Page: Select project category & click "View Case Study"
+    Page->>Modal: Open ProjectModal(project)
+    Modal->>Modal: Trap Tab focus & switch Overview/Features/Tech/Gallery
+    Visitor->>Modal: Click preview or press ESC
+    Modal-->>Page: Close lightbox/modal & restore focus to trigger button

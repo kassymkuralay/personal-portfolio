@@ -1,0 +1,51 @@
+flowchart TB
+    Entry["index.html + ./favicon.svg"] --> Main["src/main.tsx"]
+    Main --> App["src/App.tsx (PortfolioShell)"]
+
+    subgraph Contexts["Application Providers"]
+        Theme["ThemeContext (portfolio_theme)"]
+        Lang["LanguageContext (kk / ru / en)"]
+        Router["RouterContext (Hash #/.. + Anchor Scroll)"]
+    end
+
+    App --> Contexts
+
+    subgraph Data["Configuration & Localization"]
+        Config["src/data/profile.config.ts (Kassym Kuralay, assets, links)"]
+        I18n["src/i18n/{types,index,en,kk,ru}.ts"]
+        PublicAssets["public/ (favicon.svg, portrait.jpg, projects/*.png)"]
+    end
+
+    Lang --> I18n
+    App --> Layout["Header / ScrollProgress / Footer"]
+
+    subgraph Pages["Static Route Views"]
+        Home["HomePage (#/)"]
+        About["AboutPage (#/about + #future-plans)"]
+        Projects["ProjectsPage (#/projects)"]
+        Skills["SkillsPage (#/skills)"]
+        Activities["ActivitiesPage (#/activities)"]
+        Contact["ContactPage (#/contact)"]
+    end
+
+    App --> Pages
+
+    subgraph SharedUI["Reusable Components"]
+        Portrait["PortraitFrame"]
+        Diagram["ProjectDiagram"]
+        Modal["ProjectModal + Lightbox (Focus Trap)"]
+        Reveal["Reveal (reduced-motion aware)"]
+    end
+
+    Home --> Portrait
+    Home --> Diagram
+    Home --> Modal
+    Projects --> Diagram
+    Projects --> Modal
+    About --> Reveal
+    Skills --> Reveal
+    Activities --> Reveal
+    Contact --> Reveal
+    Portrait --> Config
+    Diagram --> Config
+    Config -.-> PublicAssets
